@@ -1,0 +1,14 @@
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime data (API keys, targets)
+config.ini
+emails.txt
+numbers.txt

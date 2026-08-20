@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINTHUB</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Title Bar -->
+    <div class="titlebar">
+        <div class="title-text">OSINTHUB // Y2K_EDITION</div>
+        <div class="window-controls">
+            <div class="control-btn minimize" onclick="pywebview.api.minimize()">_</div>
+            <div class="control-btn maximize" onclick="pywebview.api.maximize()">[]</div>
+            <div class="control-btn close" onclick="pywebview.api.close()">X</div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content">
+        <!-- Emails Tab -->
+        <div id="tab-emails" class="tab-content active">
+            <h2>EMAIL OSINT</h2>
+            <div class="panel">
+                <input type="text" id="email-input" placeholder="target@email.com">
+                <button class="chrome-btn" onclick="runEmailOsint()">SCAN</button>
+                <div class="terminal" id="email-output">Awaiting input...</div>
+            </div>
+        </div>
+
+        <!-- Instagram Tab -->
+        <div id="tab-instagram" class="tab-content">
+            <h2>INSTAGRAM OSINT</h2>
+            <div class="panel">
+                <input type="text" id="ig-input" placeholder="username">
+                <button class="chrome-btn" onclick="runIgOsint()">SCAN</button>
+                <div class="terminal" id="ig-output">Awaiting input...</div>
+            </div>
+        </div>
+
+        <!-- Phone Tab -->
+        <div id="tab-phone" class="tab-content">
+            <h2>PHONE OSINT</h2>
+            <div class="panel">
+                <input type="text" id="phone-input" placeholder="+1234567890">
+                <button class="chrome-btn" onclick="runPhoneOsint()">SCAN</button>
+                <div class="terminal" id="phone-output">Awaiting input...</div>
+            </div>
+        </div>
+
+        <!-- Config Tab -->
+        <div id="tab-config" class="tab-content">
+            <h2>CONFIGURATION</h2>
+            <div class="panel form-grid">
+                <label>IG Username:</label>
+                <input type="text" id="cfg-ig-user">
+                
+                <label>IG Password:</label>
+                <input type="password" id="cfg-ig-pass">
+                
+                <label>HikerAPI Token:</label>
+                <input type="text" id="cfg-hiker">
+                
+                <label>Neutrino ID:</label>
+                <input type="text" id="cfg-neutrino-id">
+                
+                <label>Neutrino Key:</label>
+                <input type="password" id="cfg-neutrino-key">
+
+                <button class="chrome-btn full-width" onclick="saveConfig()">SAVE CONFIG</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Dock -->
+    <div class="dock">
+        <div class="dock-item active" onclick="switchTab('emails', this)">
+            <div class="icon">@</div>
+            <span>EMAILS</span>
+        </div>
+        <div class="dock-item" onclick="switchTab('instagram', this)">
+            <div class="icon">#</div>
+            <span>INSTA</span>
+        </div>
+        <div class="dock-item" onclick="switchTab('phone', this)">
+            <div class="icon">+</div>
+            <span>PHONE</span>
+        </div>
+        <div class="dock-item" onclick="switchTab('config', this)">
+            <div class="icon">*</div>
+            <span>CONFIG</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
